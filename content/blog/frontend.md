@@ -1,6 +1,6 @@
 ---
 author: "George Mushore"
-date: "04-02-2023"
+date: "04-04-2023"
 imgUrl: "bloba.svg"
 description: "My journey on learning frontend with frontendmentor. Its been a great way to work hands-on with frontend development and improve my skills."
 tags:

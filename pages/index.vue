@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useSeoMeta, useHead, useAsyncData } from '#imports' // Assuming Nuxt 3 context
 import pic from "@/assets/old/outdoor-pic.jpg"
+
 
 const title = ref('George Mushore')
 
@@ -26,7 +25,7 @@ useHead({
 })
 
 // Get about data
-const { data: about } = await useAsyncData('about', () => 
+const { data: about } = await useAsyncData('about-home', () => 
   queryCollection('about').first()
 )
 
@@ -44,16 +43,13 @@ const { data: latestBlog } = await useAsyncData('latestBlog', () =>
     <div class="hero-section">
       <header>
         <h1>Hi,<br> I'm George</h1>
-        <h2 class="punchline">Welcome to my personal website.</h2>
+        <h2 class="punchline">Welcome to my personal space.</h2>
         <p class="pitch">
-          I am a passionate and versatile tech professional with a Master's degree
-          in Technology, specializing in Data Analytics. My journey in the tech
-          world has been diverse and enriching, spanning various roles and
-          responsibilities.
+            I am an innovative person driven by exploration and creative problem-solving. My journey in the tech world is fueled by a deep curiosity to experiment, learn, and in this mess, comes a discovery of what's possible.
         </p>
       </header>
 
-      <NuxtImg src="/img/bantu.png" alt="George Mushore" densities="x1 x2" width="400px" class="image" />
+      <NuxtImg src="img/bantu.png" alt="George Mushore" densities="x1 x2" width="400px" class="image" />
     </div>
     
     <section class="content-section">
@@ -68,6 +64,7 @@ const { data: latestBlog } = await useAsyncData('latestBlog', () =>
     </section>
 
     <!-- About section merged from about.vue -->
+    <!-- About section merged from about.vue -->
     <section class="about-section">
       <h2 class="section-title">About Me</h2>
       
@@ -78,38 +75,16 @@ const { data: latestBlog } = await useAsyncData('latestBlog', () =>
           <h2 class="display">{{ about?.title }}</h2>
           <h3>{{ about?.catchphrase }}</h3>
           <p>
-            {{ about?.description }}
+            {{ about?.philosophy }}
           </p>
-          <NuxtLink to="mailto:contact@example.com" external>Coffee </NuxtLink>
+          <NuxtLink to="/about" class="read-more-link">Read more about my journey →</NuxtLink>
         </div>
       </div>
 
-      <div class="about-skills">
-        <div v-if="about?.resume?.education" class="skills-section">
-          <h2>Education</h2>
-          <ul v-for="item in about.resume.education" :key="item.title">
-            <li v-if="item.title">{{ item.title }}</li>
-            <li v-if="item.university">{{ item.university }}</li>
-            <li v-if="item.date">{{ item.date }}</li>
-            <li v-if="item.degree">{{ item.degree }}</li>
-          </ul>
-        </div>
-        <div v-if="about?.resume?.experience" class="skills-section">
-          <h2>Experience</h2>
-          <ul v-for="item in about.resume.experience" :key="item.title">
-            <li>{{ item.title }}</li>
-            <li>{{ item.company }}</li>
-            <li>{{ item.date }}</li>
-            <li>{{ item.description }}</li>
-          </ul>
-        </div>
-        <div v-if="about?.resume?.skills" class="skills-section">
-          <h2>Skills</h2>
-          <ul>
-            <li v-for="item in about.resume.skills" :key="item">
-              {{ item }}
-            </li>
-          </ul>
+      <div class="about-passions-preview" v-if="about?.passions">
+        <div v-for="passion in about.passions.slice(0, 3)" :key="passion.title" class="passion-preview-card">
+          <h3>{{ passion.title }}</h3>
+          <p>{{ passion.description }}</p>
         </div>
       </div>
     </section>
@@ -267,28 +242,39 @@ main.home {
   }
 }
 
-.about-skills {
-  margin-top: 2rem;
+.read-more-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--color-primary);
+  font-weight: bold;
+  text-decoration: none;
   
-  .skills-section {
-    margin-bottom: 2rem;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.about-passions-preview {
+  margin-top: 3rem;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+  .passion-preview-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid var(--color-neutral);
     
-    h2 {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
-      color: var(--text);
+    h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--color-accent);
     }
     
-    ul {
-      margin: 0;
-      margin-bottom: 1rem;
-      padding: 0;
-      
-      li {
-        color: var(--text-soft);
-        margin-bottom: 0.5rem;
-        list-style-type: none;
-      }
+    p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
     }
   }
 }
@@ -365,15 +351,8 @@ main.home {
     }
   }
 
-  .about-skills {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    
-    .skills-section {
-      flex: 0 0 48%; // Two columns with small gap
-      margin-bottom: 2rem;
-    }
+  .about-passions-preview {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -418,10 +397,6 @@ main.home {
     padding-block: 4rem;  
   }
   
-  .about-skills {
-    .skills-section {
-      flex: 0 0 23%; // Four columns with small gaps
-    }
-  }
+  /* Removed old skills grid adjustments */
 }
 </style>

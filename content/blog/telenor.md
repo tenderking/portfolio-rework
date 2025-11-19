@@ -1,6 +1,6 @@
 ---
 author: "George Mushore"
-date: "04-02-2023"
+date: "10-10-2023"
 imgUrl: "bloba.svg"
 description: "I recently started my journey at Telenor as a platform developer and I've learned so much during this time. The past few months have been a great learning experience for me, both professionally and personally."
 tags:

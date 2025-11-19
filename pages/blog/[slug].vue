@@ -11,6 +11,14 @@
       <div v-else class="error-message">
         <p>Blog post not found.</p>
       </div>
+      
+      <!-- Add back to blogs button -->
+      <div class="back-to-blogs">
+        <NuxtLink to="/blog" class="back-button">
+          <Icon name="ic:round-arrow-back" class="back-icon" />
+          Back to all blogs
+        </NuxtLink>
+      </div>
     </div>
   </div>
 </template>
@@ -163,6 +171,39 @@ h1 {
   color: var(--text-soft);
   font-size: 1rem;
   font-style: italic;
+}
+
+/* Add styles for the back to blogs button */
+.back-to-blogs {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--text-soft);
+  display: flex;
+  justify-content: center;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-2));
+  color: var(--color-secondary);
+  border-radius: 2rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(var(--color-primary-rgb), 0.3);
+}
+
+.back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(var(--color-primary-rgb), 0.4);
+  text-decoration: none;
+}
+
+.back-icon {
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 /* Responsive adjustments */

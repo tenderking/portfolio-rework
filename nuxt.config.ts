@@ -10,6 +10,9 @@ export default defineNuxtConfig({
   //   //   mode: "out-in", // default
   //   // },
   // },
+  image: {
+    quality: 80
+  },
 
   modules: [
     "@vueuse/nuxt",
@@ -33,7 +36,6 @@ export default defineNuxtConfig({
     // Adjust how Nuxt handles source maps for WebAssembly files
     worker: {
       format: 'es', // Use ES modules format
-      plugins: []
     }
   },
 

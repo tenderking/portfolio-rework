@@ -13,40 +13,20 @@
       </div>
     </section>
 
-    <section class="about__skills">
-      <div v-if="about?.resume?.education">
-        <h2>Education</h2>
-        <ul v-for="item in about.resume.education" :key="item.title">
-          <li v-if="item.title">{{ item.title }}</li>
-          <li v-if="item.university">{{ item.university }}</li>
-          <li v-if="item.date">{{ item.date }}</li>
-          <li v-if="item.description">{{ item.description }}</li>
-        </ul>
+    <section class="about__content">
+      <div class="about__philosophy" v-if="about?.philosophy">
+        <h2>My Philosophy</h2>
+        <p>{{ about.philosophy }}</p>
       </div>
-      <div v-if="about?.resume?.experience">
-        <h2>Experience</h2>
-        <ul v-for="item in about.resume.experience" :key="item.title">
-          <li>{{ item.title }}</li>
-          <li>{{ item.company }}</li>
-          <li>{{ item.date }}</li>
-          <li>{{ item.description }}</li>
-        </ul>
-      </div>
-      <div v-if="about?.resume?.certifications">
-        <h2>Certifications</h2>
-        <ul v-for="item in about.resume.certifications" :key="item.title">
-          <li>{{ item.title }}</li>
-          <li>{{ item.from }}</li>
-          <li>{{ item.date }}</li>
-        </ul>
-      </div>
-      <div v-if="about?.resume?.skills">
-        <h2>Skills</h2>
-        <ul>
-          <li v-for="item in about.resume.skills" :key="item">
-            {{ item }}
-          </li>
-        </ul>
+
+      <div class="about__passions" v-if="about?.passions">
+        <h2>What Drives Me</h2>
+        <div class="passions-grid">
+          <div v-for="passion in about.passions" :key="passion.title" class="passion-card">
+            <h3>{{ passion.title }}</h3>
+            <p>{{ passion.description }}</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -104,27 +84,50 @@ const { data: about } = await useAsyncData('about', () =>
   }
 }
 
-.about__skills {
-  ul {
-      margin: 0;
-      margin-bottom: 1rem;
-      padding: 0;
-    h2 {
-      font-size: 1.25rem;
+.about__content {
+  margin-top: 3rem;
+
+  h2 {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+  }
+
+  .about__philosophy {
+    margin-bottom: 3rem;
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
       color: var(--text);
+    }
+  }
+
+  .passions-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .passion-card {
+    background: var(--bg-secondary, #f5f5f5); /* Fallback if var not defined */
+    padding: 1.5rem;
+    border-radius: 1rem;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: translateY(-5px);
     }
 
     h3 {
-      font-size: 0.9rem;
-
-      color: var(--text-soft);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
     }
 
-    li {
+    p {
       color: var(--text-soft);
-    
+      font-size: 0.95rem;
     }
-
   }
 }
 
@@ -158,9 +161,8 @@ const { data: about } = await useAsyncData('about', () =>
       }
     }
 
-    .about__skills {
-      display: flex;
-      justify-content: space-between;
+    .about__content {
+      /* No specific grid changes needed as auto-fit handles it, but maybe spacing */
     }
   }
 }

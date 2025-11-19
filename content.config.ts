@@ -9,33 +9,18 @@ const blogSchema = z.object({
   tags: z.array(z.string()).optional(),
   imgUrl: z.string().optional(),
   path: z.string().optional(),
-  
 })
 
 const aboutSchema = z.object({
   title: z.string(),
   catchphrase: z.string(),
   description: z.string(),
-  resume: z.object({
-    education: z.array(z.object({
-      degree: z.string().optional(),
-      university: z.string().optional(),
-      title: z.string().optional(),
-      date: z.string().optional(),
-    })),
-    skills: z.array(z.string()),
-    certifications: z.array(z.object({
-      title: z.string(),
-      from: z.string(),
-      date: z.string()
-    })),
-    experience: z.array(z.object({
-      title: z.string(),
-      company: z.string(),
-      date: z.string(),
-      description: z.string()
-    }))
-  })
+  passions: z.array(z.object({
+    title: z.string(),
+    description: z.string(),
+    icon: z.string().optional()
+  })),
+  philosophy: z.string()
 })
 
 export default defineContentConfig({

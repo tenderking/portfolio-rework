@@ -17,6 +17,8 @@
 		"sass": "latest"
 	},
 	"dependencies": {
-		"@vueuse/components": "latest"
+		"@vueuse/components": "latest",
+		"better-sqlite3": "^12.4.1",
+		"sqlite3": "^5.1.7"
 	}
 }
