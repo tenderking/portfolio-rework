@@ -1,99 +1,172 @@
-<script lang="ts" setup>
-const title = ref('George Mushore | Blog')
-const isDev = import.meta.dev // Use Nuxt's process.dev instead of import.meta.dev
+<script setup lang="ts">
+const { data: posts } = await useAsyncData("blog-index", () =>
+  queryCollection("blog").all(),
+);
 
-useSeoMeta({
-  title,
-  description: () => `description: ${title.value}`
-})
-
-// Use queryCollection instead of queryContent in v3
-const { data: blogs } = await useAsyncData('blogs', () => 
-  queryCollection('blog')
-    .order('date', 'DESC')
-    .all()
-)
-
-// Debug output
-console.log('Blogs data:', blogs.value)
+useHead({
+  title: "Blog",
+  meta: [{ name: "description", content: "Read my thoughts and tutorials." }],
+});
 </script>
 
 <template>
-  <h1>My Blogs</h1>
-  <TagsList />
+  <div class="blog-container">
+    <header class="blog-header">
+      <h1 class="title">Blog</h1>
+      <p class="subtitle">Thoughts, learnings, and creative experiments.</p>
+    </header>
 
-  <div class="blog-cards_container">
-    <BlogCard
-      v-for="article in blogs"
-      :key="article.path"
-      :article="article"
-    />
+    <div v-if="posts && posts.length" class="posts-grid">
+      <NuxtLink
+        v-for="post in posts"
+        :key="post.path"
+        :to="post.path"
+        class="post-card"
+      >
+        <div class="post-content">
+          <time class="post-date" v-if="post.date">{{ post.date }}</time>
+          <h2 class="post-title">{{ post.title }}</h2>
+          <p class="post-desc" v-if="post.description">
+            {{ post.description }}
+          </p>
+          <div class="post-tags" v-if="post.tags && post.tags.length">
+            <span v-for="tag in post.tags" :key="tag" class="tag">{{
+              tag
+            }}</span>
+          </div>
+        </div>
+      </NuxtLink>
+    </div>
+
+    <div v-else class="empty-state">
+      <p>No posts published yet. Check back later!</p>
+    </div>
   </div>
-
-
 </template>
-<style lang="scss" scoped>
-h1 {
-  text-align: center;
+
+<style scoped>
+.blog-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  animation: fadeIn 0.8s ease-out forwards;
 }
 
-h1 {
-  background: -webkit-linear-gradient(
-    355deg,
-    var(--color-primary) 15%,
-    var(--color-accent)
-  );
-  background-clip: border-box;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 900;
-  font-size: 3rem;
-  margin-bottom: 1rem;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.blog-cards_container {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  grid-auto-rows: 1fr;
-  grid-gap: 2rem;
-  margin-top: 2rem;
-  margin-inline: auto;
-  padding: 1.5rem;
-  max-width: 80rem;
+.blog-header {
+  text-align: left;
+  margin-bottom: 3rem;
 }
 
-/* Add a subtle background pattern to the blog page for the glassmorphism effect to work against */
-:deep(body) {
-  position: relative;
+.title {
+  font-size: var(--text-xl);
+  margin-bottom: 0.5rem;
+  color: var(--text);
+  font-weight: 400;
+  font-style: normal;
 }
 
-:deep(body)::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: 
-    linear-gradient(
-      45deg,
-      rgba(var(--color-primary-rgb), 0.03) 25%,
-      transparent 25%,
-      transparent 75%,
-      rgba(var(--color-primary-rgb), 0.03) 75%,
-      rgba(var(--color-primary-rgb), 0.03)
-    ),
-    linear-gradient(
-      -45deg,
-      rgba(var(--color-accent-rgb), 0.03) 25%,
-      transparent 25%,
-      transparent 75%,
-      rgba(var(--color-accent-rgb), 0.03) 75%,
-      rgba(var(--color-accent-rgb), 0.03)
-    );
-  background-size: 60px 60px;
-  z-index: -1;
-  opacity: 0.4;
+.subtitle {
+  font-size: var(--text-base);
+  color: var(--text-soft);
+  font-weight: 400;
+  font-style: normal;
+}
+
+.posts-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.post-card {
+  display: block;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(var(--color-primary-rgb), 0.1);
+  transition: border-color 0.3s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.post-card:hover {
+  border-color: var(--color-primary);
+}
+
+.post-date {
+  display: block;
+  color: var(--color-primary);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.post-title {
+  color: var(--text);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  font-style: normal;
+  margin-bottom: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.post-card:hover .post-title {
+  color: var(--color-primary);
+}
+
+.post-desc {
+  color: var(--text-soft);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+  font-weight: 400;
+  font-style: normal;
+  max-width: 55ch;
+}
+
+.post-tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  color: var(--color-primary);
+  padding: 0.2rem 0;
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+
+.tag::before {
+  content: "#";
+}
+
+.empty-state {
+  padding: 3rem 0;
+}
+
+.empty-state p {
+  color: var(--text-soft);
+  font-size: var(--text-base);
+  font-weight: 400;
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: var(--text-lg);
+  }
+  .post-title {
+    font-size: var(--text-base);
+  }
 }
 </style>

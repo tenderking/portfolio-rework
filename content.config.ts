@@ -20,7 +20,13 @@ const aboutSchema = z.object({
     description: z.string(),
     icon: z.string().optional()
   })),
-  philosophy: z.string()
+  philosophy: z.string(),
+  questionsThatPopInMyHead: z.array(z.string()).optional()
+})
+
+const indexSchema = z.object({
+  title: z.string(),
+  pitch: z.string()
 })
 
 export default defineContentConfig({
@@ -34,6 +40,11 @@ export default defineContentConfig({
       type: 'data',
       source: 'about.yml',
       schema: aboutSchema,
+    }),
+    index: defineCollection({
+      type: 'data',
+      source: 'index.yml',
+      schema: indexSchema,
     }),
   },
 });

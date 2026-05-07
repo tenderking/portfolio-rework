@@ -1,24 +1,37 @@
 {
-	"private": true,
-	"scripts": {
-		"build": "nuxt build",
-		"dev": "nuxt dev",
-		"generate": "nuxt generate",
-		"preview": "nuxt preview",
-		"postinstall": "nuxt prepare"
-	},
-	"devDependencies": {
-		"@nuxt/content": "^3.4.0",
-		"@nuxt/icon": "^1.12.0",
-		"@nuxt/image": "^1.10.0",
-		"@vueuse/core": "latest",
-		"@vueuse/nuxt": "latest",
-		"nuxt": "latest",
-		"sass": "latest"
-	},
-	"dependencies": {
-		"@vueuse/components": "latest",
-		"better-sqlite3": "^12.4.1",
-		"sqlite3": "^5.1.7"
-	}
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "devDependencies": {
+    "@nuxt/cli": "^3.34.0",
+    "@nuxt/content": "^3.12.0",
+    "@nuxt/icon": "^2.2.1",
+    "@nuxt/image": "^2.0.0",
+    "@nuxtjs/google-fonts": "^3.2.0",
+    "@vueuse/core": "latest",
+    "@vueuse/nuxt": "latest",
+    "nuxt": "latest",
+    "nuxt-studio": "^1.6.1",
+    "sass": "latest"
+  },
+  "dependencies": {
+    "@vueuse/components": "latest",
+    "better-sqlite3": "^12.8.0",
+    "pnpm": "^10.32.1",
+    "sqlite3": "^5.1.7"
+  },
+  "packageManager": "pnpm@10.32.1",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "esbuild",
+      "sharp",
+      "@parcel/watcher"
+    ]
+  }
 }

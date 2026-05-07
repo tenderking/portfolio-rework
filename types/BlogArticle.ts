@@ -1,6 +1,4 @@
-import type { ParsedContent } from "@nuxt/content/dist/runtime/types";
-
-interface BlogArticle extends Pick<ParsedContent, string> {
+export interface BlogArticle {
   _path: string;
   title: string;
   date: string;

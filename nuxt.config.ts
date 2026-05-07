@@ -11,7 +11,7 @@ export default defineNuxtConfig({
   //   // },
   // },
   image: {
-    quality: 80
+    quality: 80,
   },
 
   modules: [
@@ -19,7 +19,19 @@ export default defineNuxtConfig({
     "@nuxt/content",
     "@nuxt/icon",
     "@nuxt/image",
+    "nuxt-studio",
+    "@nuxtjs/google-fonts",
   ],
+
+  googleFonts: {
+    families: {
+      "Libre Baskerville": [400, 700],
+      "Source Sans 3": [200, 300, 400, 500, 600, 700, 800, 900],
+    },
+    display: "swap",
+    prefetch: true,
+    preconnect: true,
+  },
 
   css: ["@/assets/css/base.css", "@/assets/css/utils.css"],
 
@@ -31,19 +43,34 @@ export default defineNuxtConfig({
       sourcemap: false, // Disable source maps in production builds
     },
     optimizeDeps: {
-      exclude: ['@sqlite.org/sqlite-wasm'], // Exclude SQLite WASM from optimization
+      exclude: ["@sqlite.org/sqlite-wasm"], // Exclude SQLite WASM from optimization
     },
     // Adjust how Nuxt handles source maps for WebAssembly files
     worker: {
-      format: 'es', // Use ES modules format
-    }
+      format: "es", // Use ES modules format
+    },
   },
 
-  // Configure Content module
-  content: {
-    // Disable source maps for the content module
-    experimental: {
-      stripQueryParameters: true
-    }
-  }
-})
+  // Nuxt Studio — content editing in production
+  studio: {
+    repository: {
+      provider: "github",
+      owner: "tenderking",
+      repo: "portfolio-rework",
+      branch: "master",
+    },
+    git: {
+      commit: {
+        messagePrefix: "content:",
+      },
+    },
+  },
+
+  // Hybrid rendering: prerender pages but keep server routes for Studio auth
+  nitro: {
+    prerender: {
+      routes: ["/"],
+      crawlLinks: true,
+    },
+  },
+});

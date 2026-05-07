@@ -1,402 +1,243 @@
 <script setup lang="ts">
-import pic from "@/assets/old/outdoor-pic.jpg"
+const { data: about } = await useAsyncData("about", () =>
+  queryCollection("about").first(),
+);
 
-
-const title = ref('George Mushore')
-
-useSeoMeta({
-  title,
-  description: () => `description: ${title.value}`
-})
 useHead({
+  title: "About Me",
   meta: [
     {
-      name: 'description',
-      content: 'George Mushore personal website'
-    }
+      name: "description",
+      content: about.value?.description || "About George Mushore",
+    },
   ],
-  link: [
-    {
-      rel: 'icon',
-      type: 'image/x-icon',
-      href: '/favicon.ico' // Ensure favicon path is correct
-    }
-  ]
-})
-
-// Get about data
-const { data: about } = await useAsyncData('about-home', () => 
-  queryCollection('about').first()
-)
-
-// Get latest blog post
-const { data: latestBlog } = await useAsyncData('latestBlog', () => 
-  queryCollection('blog')
-    .order('date', 'DESC')
-    .limit(1)
-    .all()
-)
+});
 </script>
 
 <template>
-  <main class="home">
-    <div class="hero-section">
-      <header>
-        <h1>Hi,<br> I'm George</h1>
-        <h2 class="punchline">Welcome to my personal space.</h2>
-        <p class="pitch">
-            I am an innovative person driven by exploration and creative problem-solving. My journey in the tech world is fueled by a deep curiosity to experiment, learn, and in this mess, comes a discovery of what's possible.
-        </p>
-      </header>
+  <div class="about-container">
+    <div v-if="about" class="about-content">
+      <!-- Split layout: left = intro content, right = questions -->
+      <!-- Mobile: questions appear before passions -->
+      <div class="split-layout">
+        <div class="split-left">
+          <header class="about-header">
+            <h1 class="title">{{ about.title }}</h1>
+            <p class="catchphrase">{{ about.catchphrase }}</p>
+          </header>
 
-      <NuxtImg src="img/bantu.png" alt="George Mushore" densities="x1 x2" width="400px" class="image" />
-    </div>
-    
-    <section class="content-section">
-        <div class="text">
-          <!-- Latest blog post highlight with the new FeaturedBlog component -->
-          <div class="latest-blog-highlight" v-if="latestBlog && latestBlog.length > 0">
-            <h3>Latest from my blog</h3>
-            <FeaturedBlog :article="latestBlog[0]" />
-            <NuxtLink to="/blog" class="view-all-link">View all posts →</NuxtLink>
+          <section class="intro-section">
+            <p class="description">{{ about.description }}</p>
+          </section>
+
+          <section class="philosophy-section">
+            <h2 class="section-title">Philosophy</h2>
+            <div class="philosophy-card">
+              <p>{{ about.philosophy }}</p>
+            </div>
+          </section>
+        </div>
+
+        <div v-if="about.questionsThatPopInMyHead?.length" class="split-right">
+          <section class="questions-section">
+            <h2 class="section-title">Questions that pop in my head</h2>
+            <QuestionsBubbles :questions="about.questionsThatPopInMyHead" />
+          </section>
+        </div>
+      </div>
+
+      <!-- Passions below split, full width -->
+      <section class="passions-section">
+        <h2 class="section-title">My Passions</h2>
+        <div class="passions-grid">
+          <div
+            v-for="(passion, idx) in about.passions"
+            :key="idx"
+            class="passion-card"
+          >
+            <h3 class="passion-title">{{ passion.title }}</h3>
+            <p class="passion-desc">{{ passion.description }}</p>
           </div>
         </div>
-    </section>
-
-    <!-- About section merged from about.vue -->
-    <!-- About section merged from about.vue -->
-    <section class="about-section">
-      <h2 class="section-title">About Me</h2>
-      
-      <div class="about-header">
-        <img id="profile-pic" :src="pic" alt="profile picture" />
-
-        <div class="about-header-text">
-          <h2 class="display">{{ about?.title }}</h2>
-          <h3>{{ about?.catchphrase }}</h3>
-          <p>
-            {{ about?.philosophy }}
-          </p>
-          <NuxtLink to="/about" class="read-more-link">Read more about my journey →</NuxtLink>
-        </div>
-      </div>
-
-      <div class="about-passions-preview" v-if="about?.passions">
-        <div v-for="passion in about.passions.slice(0, 3)" :key="passion.title" class="passion-preview-card">
-          <h3>{{ passion.title }}</h3>
-          <p>{{ passion.description }}</p>
-        </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </div>
+  </div>
 </template>
 
-<style lang="scss" scoped>
-// Define CSS variables (example, adjust to your actual theme)
-
-main.home {
-  width: 100%;
-  max-width: 1200px; // Optional: constrain max width
-  margin: 0 auto; // Center the main container
-  padding: 0 1rem; // Horizontal padding for mobile
-  box-sizing: border-box;
-  margin-bottom: 2rem;
+<style scoped>
+.about-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  animation: fadeIn 0.8s ease-out forwards;
 }
 
-/* Hero Section Styles */
-.hero-section {
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Split layout: header+intro+philosophy left, questions right */
+.split-layout {
   display: grid;
-  grid-template-columns: 1fr; // Stack image and header by default (mobile)
-  gap: 1rem; // Gap when stacked
-  padding-block: 2rem; // Vertical padding
-  align-items: center; // Center items horizontally when stacked
-  text-align: center; // Center text when stacked
-
-  .image {
-    margin: 0 auto; // Center image when stacked
-    max-width: 250px; // Limit image size on mobile
-    width: 60%; // Responsive width
-
-    img {
-      border-radius: 1rem;
-      max-width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-    }
-  }
-
-  header {
-    padding: 0; // Remove padding from header itself, handled by hero-section
-    text-align: center; // Center text on mobile
-  }
-
-  h1,
-  .title {
-    // Combined styles for h1 and potential .title class
-    font-weight: 700;
-    font-size: 1.8rem; // Adjusted size for mobile
-    margin: 0 0 0.5rem 0; // Margin below h1
-    line-height: 1.2;
-  }
-
-  .punchline {
-    background: -webkit-linear-gradient(315deg,
-        var(--color-accent) 15%,
-        var(--text));
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-size: 1.3rem; // Adjusted size for mobile
-    margin: 0; // Reset margin
-    font-weight: normal;
-    line-height: 1.3;
-  }
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+  margin-bottom: 3rem;
 }
 
-/* Content Section Styles */
-.content {
-  padding-top: 2rem; // Add space above the paragraphs
-
-  .text {
-    text-align: left; // Keep paragraphs left-aligned
-  }
-
-  p {
-    margin-bottom: 1.5rem;
-    max-width: 75ch; // Limit paragraph width for readability
-    margin-left: auto; // Center paragraph block if needed (optional)
-    margin-right: auto; // Center paragraph block if needed (optional)
-    line-height: 1.6;
-  }
+.split-left {
+  order: 1;
 }
 
-/* Latest Blog Highlight */
-.latest-blog-highlight {
-  margin-top: 1rem;
-  
-  h3 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    background: -webkit-linear-gradient(315deg,
-        var(--color-primary) 25%,
-        var(--color-accent));
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-weight: 700;
-  }
-  
-  .view-all-link {
-    display: inline-block;
-    margin-top: 1rem;
-    color: var(--color-accent);
-    font-weight: 700;
-    text-decoration: none;
-    
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-}
-
-/* About Section Styles */
-.about-section {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  
-  .section-title {
-    font-size: 2.5rem;
-    margin-bottom: 2rem;
-
-    font-weight: 900;
-  }
+.split-right {
+  order: 2;
+  position: sticky;
+  top: 6rem;
 }
 
 .about-header {
-  border-bottom: 1px solid var(--color-neutral);
-  padding-bottom: 2rem;
-
-  img {
-    margin: auto;
-    padding: 1em;
-    width: 100%;
-    border-radius: 2em;
-  }
-
-  &-text {
-    padding: 1em;
-
-    h2 {
-      font-size: 2rem;
-  background: -webkit-linear-gradient(315deg,
-        var(--color-accent) 15%,
-        var(--text));
-      background-clip: border-box;
-      background-clip: text;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-weight: 900;
-      margin-bottom: 1rem;
-    }
-  }
+  text-align: left;
+  margin-bottom: 2rem;
 }
 
-.read-more-link {
-  display: inline-block;
-  margin-top: 1rem;
-  color: var(--color-primary);
-  font-weight: bold;
-  text-decoration: none;
-  
-  &:hover {
-    text-decoration: underline;
-  }
+.title {
+  font-size: var(--text-xl);
+  margin-bottom: 0.5rem;
+  color: var(--text);
+  font-weight: 400;
+  font-style: normal;
 }
 
-.about-passions-preview {
-  margin-top: 3rem;
+.catchphrase {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  color: var(--text-soft);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.intro-section {
+  padding: 0;
+  margin-bottom: 2rem;
+}
+
+.description {
+  font-size: var(--text-base);
+  line-height: 1.8;
+  color: var(--text);
+  font-weight: 400;
+  font-style: normal;
+}
+
+.section-title {
+  font-size: var(--text-lg);
+  margin-bottom: 1.25rem;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--text);
+  position: relative;
+  padding-bottom: 0.6rem;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+.philosophy-section {
+  margin-bottom: 0;
+}
+
+.philosophy-card {
+  padding: 0;
+  border-left: 2px solid var(--color-primary);
+  padding-left: 1.25rem;
+}
+
+.philosophy-card p {
+  font-size: var(--text-base);
+  line-height: 1.8;
+  color: var(--text);
+  font-weight: 400;
+  font-style: normal;
+}
+
+.questions-section {
+  margin-bottom: 0;
+}
+
+/* Passions — full width below split */
+.passions-section {
+  margin-bottom: 3rem;
+}
+
+.passions-grid {
   display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-
-  .passion-preview-card {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 1.5rem;
-    border-radius: 1rem;
-    border: 1px solid var(--color-neutral);
-    
-    h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-      color: var(--color-accent);
-    }
-    
-    p {
-      font-size: 0.9rem;
-      color: var(--text-soft);
-    }
-  }
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 2rem;
 }
 
-/* Styles for Medium Screens and Up (e.g., Tablets and Desktops) */
-@media (min-width: 768px) {
-  main.home {
-    padding: 0 2rem; // Increase horizontal padding
-    margin: auto;
-  }
-
-  .hero-section {
-    grid-template-columns: auto 1fr; // **KEY: Image auto-width, text takes rest**
-    gap: 2rem; // Space between image and text
-    padding-block: 3rem;
-    text-align: left; // Align text block left
-
-    .image {
-      max-width: 300px; // Allow slightly larger image
-      width: 100%; // Let grid control size up to max-width
-      margin: 0; // Reset margin
-    }
-
-    header {
-      text-align: left; // Align header text left
-    }
-
-    h1,
-    .title {
-      font-size: 3.5rem; // Larger font size
-    }
-
-    .punchline {
-      font-size: 2.2rem; // Larger font size
-    }
-  }
-
-  /* Content Section See through glass*/
-  .content-section {
-    background: linear-gradient(var(--glass), rgba(255, 165, 0, 0.1));
-    backdrop-filter: blur(10px); // Blur effect for glassmorphism
-    border-radius: 20px; // Rounded corners
-    padding: 1.5rem; // Padding for content section
-  }
-
-  .content {
-    padding-top: 3rem; // More space above paragraphs
-    background-color: var(--color-secondary); // Optional background color
-    border-radius: 10px;
-    color: var(--color-neutral-mute); // Optional text color
-  }
-  
-  .about-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 2em;
-
-    img {
-      max-width: 400px;
-      margin: 0;
-    }
-
-    &-text {
-      padding: 1em;
-      h2,
-      h3 {
-        max-width: 40ch;
-      }
-
-      p {
-        max-width: 50ch;
-      }
-    }
-  }
-
-  .about-passions-preview {
-    grid-template-columns: repeat(3, 1fr);
-  }
+.passion-card {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba(var(--color-primary-rgb), 0.1);
+  transition: border-color 0.3s ease;
 }
 
-/* Optional: Styles for Larger Screens */
-@media (min-width: 1024px) {
-  main.home {
-    padding: 0 3rem;
+.passion-card:hover {
+  border-color: var(--color-primary);
+}
+
+.passion-title {
+  color: var(--color-primary);
+  font-size: var(--text-base);
+  margin-bottom: 0.35rem;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.passion-desc {
+  color: var(--text-soft);
+  line-height: 1.6;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Mobile: questions before passions, single column */
+@media (max-width: 768px) {
+  .split-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
-  .hero-section {
-    gap: 3rem; // Increase gap further
-    padding-block: 4rem;
-
-    .image {
-      max-width: 350px; // Slightly larger image max-width
-      position: relative;
-      left: -2rem; // Adjust image position
-        -webkit-filter: drop-shadow(5px 5px 5px #222);
-          filter: drop-shadow(5px 5px 5px #222);
-    }
-
-    h1,
-    .title {
-      font-size: 6rem;
-    }
-
-    .punchline {
-      font-size: 1.8rem;
-    }
-
-    .pitch {
-      max-width: 45ch;
-    }
+  .split-left {
+    order: 1;
   }
 
-  .content-section {
-    margin-top: 4rem;
-    padding-inline: 4rem; // More padding for larger screens
+  .split-right {
+    order: 2;
+    position: static;
+    margin-top: 2rem;
+    margin-bottom: 0;
   }
 
-  .content {
-    padding-block: 4rem;  
+  .title {
+    font-size: var(--text-lg);
   }
-  
-  /* Removed old skills grid adjustments */
+
+  .passions-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
