@@ -139,7 +139,7 @@ components:
 
 ## Brand & Style
 
-This portfolio embodies a problem-solving identity — not a résumé of credentials, but a record of transformation. Every decision made, every system built, starts with a question: *what needs to change, and why?* The brand personality holds two forces in tension: the warmth of things rooted in earth (Burnt Orange) and the clarity of things reaching skyward (Deep Navy). Ancient patterns, new forms.
+This portfolio embodies a problem-solving identity — not a résumé of credentials, but a record of transformation. Every decision made, every system built, starts with a question: _what needs to change, and why?_ The brand personality holds two forces in tension: the warmth of things rooted in earth (Burnt Orange) and the clarity of things reaching skyward (Deep Navy). Ancient patterns, new forms.
 
 The design philosophy is **deep-roots minimalism**: what endures strips away what is decorative. Backgrounds recede like open land — vast, unhurried. Glassmorphism surfaces rise above them like things becoming visible through mist, information layering itself into meaning without force. Transitions blur and clarify in sequence, echoing how understanding arrives — not all at once, but in waves. The interface breathes. It does not rush the eye.
 

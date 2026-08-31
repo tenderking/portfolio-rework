@@ -1,22 +1,20 @@
 title: Hi, I'm George!
-catchphrase: I have a passion for technology and digitalization.
-description: My goal is to make technology easy to understand. I have a background in applied data science and physics, and have a strong interest in web development and UX design. I'm open to have a coffee.
+catchphrase: Engineering at intersection of technology, curiosity, and design.
+description: I build software driven by impact and curiosity. With AI expanding what is possible, imagination is the primary constraint. Blending UX design, platform security, and data science, I turn ambitious ideas into reliable, well-crafted digital products.
 passions:
   - title: Creative Coding
-    description: I believe code is a medium for expression. I love building interactive experiences that blur the line between art and utility.
+    description: Code as a medium of expression. Crafting interactive, high-performance interfaces that bridge utility and aesthetics.
+    icon: lucide:code-2
   - title: Lifelong Learning
-    description: From physics to frontend, I'm always exploring new domains. My journey is defined by curiosity and the joy of understanding how things work.
-  - title: Mentorship
-    description: Having tutored for years, I find deep satisfaction in helping others unlock their potential and understanding complex concepts.
-  - title: Music
-    description: "I've been making music since I was 14. "
-philosophy: I don't live by my philosophy, all the time. But I try to remind myself to compliment and celebrate often. People need acknolodgement of their, especially from themselves.
+    description: From sensor physics to frontend architectures, exploring domains with curiosity and understanding how complex systems tick.
+    icon: lucide:sparkles
+  - title: Mentorship & Teaching
+    description: Tutoring and guiding others to demystify complex concepts, unlock technical confidence, and build momentum.
+    icon: lucide:users
+  - title: Music & Audio
+    description: Composing and producing music since 14. Rhythm, harmony, and timing deeply shape how I think about user experiences.
+    icon: lucide:headphones
+philosophy: Take time to acknowledge and celebrate small milestones. Real progress compounds through steady momentum and self-encouragement.
 questionsThatPopInMyHead:
-  - "What if code could feel like music?"
-  - "Why do we teach physics without wonder?"
-  - "Can a website have a soul?"
-  - "What makes someone truly creative?"
-  - "How do you measure understanding?"
-  - "Is simplicity the hardest thing to build?"
-  - "What would the internet look like if we started over?"
-  - "Why does everyone settle for boring defaults?"
+  - "Why are you still stuck in this place with the rest of us when you can just fly away?"
+  - "What do dolphins teach their grandchildren?"
