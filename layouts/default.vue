@@ -1,23 +1,53 @@
 <template>
   <div class="layout-wrapper">
-    <!-- Ambient Background Lighting / Glass Orbs -->
+    <!-- Ambient Earth & Verdigris Glow Orbs -->
     <div class="bg-orb orb-1" aria-hidden="true"></div>
     <div class="bg-orb orb-2" aria-hidden="true"></div>
-    <div class="bg-grid-overlay" aria-hidden="true"></div>
+    <!-- Subtle Bantu Diamond Lattice Background -->
+    <div class="bg-pattern-overlay" aria-hidden="true"></div>
 
     <!-- Frosted Glass Navbar -->
     <header class="navbar">
       <div class="navbar-container">
-        <NuxtLink to="/" class="logo">
-          <span class="logo-text">gm</span><span class="logo-dot">.</span>
+        <NuxtLink to="/" class="logo" aria-label="George Mushore Home">
+          <svg class="logo-emblem" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <polygon
+              points="14,2 25,14 14,26 3,14"
+              stroke="var(--color-primary)"
+              stroke-width="1.8"
+            />
+            <polygon
+              points="14,7.5 20.5,14 14,20.5 7.5,14"
+              fill="rgba(var(--color-teal-rgb), 0.28)"
+              stroke="var(--color-teal)"
+              stroke-width="1.4"
+            />
+            <polygon points="14,11 17,14 14,17 11,14" fill="var(--color-bone)" />
+          </svg>
+          <span class="logo-wordmark">
+            <span class="logo-text">gm</span><span class="logo-dot">.</span>
+          </span>
         </NuxtLink>
 
-        <nav class="nav-menu">
-          <NuxtLink to="/" class="nav-item" exact-active-class="nav-item-active"> About </NuxtLink>
-          <NuxtLink to="/blog" class="nav-item" active-class="nav-item-active"> Blog </NuxtLink>
+        <nav class="nav-menu" aria-label="Primary navigation">
+          <NuxtLink
+            to="/"
+            class="nav-item"
+            :class="{ 'nav-item-active': route.path === '/' }"
+          >
+            About
+          </NuxtLink>
+          <NuxtLink
+            to="/blog"
+            class="nav-item"
+            :class="{ 'nav-item-active': route.path.startsWith('/blog') }"
+          >
+            Blog
+          </NuxtLink>
         </nav>
 
         <div class="nav-actions">
+          <ThemeToggle />
           <a
             href="https://github.com/tenderking"
             target="_blank"
@@ -26,7 +56,7 @@
             aria-label="GitHub Profile"
             title="GitHub"
           >
-            <Icon name="simple-icons:github" class="w-5 h-5" />
+            <Icon name="simple-icons:github" class="w-4 h-4" />
           </a>
           <a
             href="https://www.linkedin.com/in/george-mushore-b17927a2/"
@@ -36,7 +66,7 @@
             aria-label="LinkedIn Profile"
             title="LinkedIn"
           >
-            <Icon name="simple-icons:linkedin" class="w-5 h-5" />
+            <Icon name="simple-icons:linkedin" class="w-4 h-4" />
           </a>
           <a href="mailto:gmu003@gmail.com" class="btn-contact" title="Send Email">
             <span>Say Hi</span>
@@ -53,13 +83,14 @@
 
     <!-- Refined Footer -->
     <footer class="footer">
+      <div class="footer-accent-bar" aria-hidden="true"></div>
       <div class="footer-container">
         <div class="footer-left">
           <p class="copyright">&copy; {{ currentYear }} <strong>George Mushore</strong></p>
-          <span class="footer-separator">•</span>
+          <span class="footer-separator">◆</span>
           <span class="status-indicator">
             <span class="pulse-dot"></span>
-            <span>Open to opportunities</span>
+            <span>Open to collaborations</span>
           </span>
         </div>
 
@@ -93,15 +124,20 @@
 </template>
 
 <script lang="ts" setup>
+const route = useRoute();
 const currentYear = new Date().getFullYear();
+const { initTheme } = useTheme();
+
+onMounted(() => {
+  initTheme();
+});
 
 useHead({
   titleTemplate: (titleChunk) => {
     return titleChunk
-      ? `George Mushore - ${titleChunk}`
+      ? `George Mushore — ${titleChunk}`
       : "George Mushore | Software & UX Engineer";
   },
-  link: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.ico" }],
 });
 </script>
 
@@ -111,51 +147,58 @@ useHead({
   flex-direction: column;
   min-height: 100vh;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--bg);
 }
 
-/* Background Atmospheric Glow Orbs */
+/* Background Atmospheric Glow Orbs — Terracotta & Verdigris */
 .bg-orb {
   position: fixed;
   border-radius: 50%;
-  filter: blur(120px);
+  filter: blur(130px);
   pointer-events: none;
   z-index: 0;
-  opacity: 0.35;
+  opacity: 0.36;
   will-change: transform;
 }
 
 .orb-1 {
+  width: 540px;
+  height: 540px;
+  background: radial-gradient(
+    circle,
+    rgba(var(--color-primary-rgb), 0.42) 0%,
+    rgba(var(--color-primary-rgb), 0) 70%
+  );
+  top: -170px;
+  left: -120px;
+  animation: floatOrb 20s ease-in-out infinite alternate;
+}
+
+.orb-2 {
   width: 500px;
   height: 500px;
   background: radial-gradient(
     circle,
-    rgba(var(--color-primary-rgb), 0.45) 0%,
-    rgba(var(--color-primary-rgb), 0) 70%
+    rgba(var(--color-teal-rgb), 0.32) 0%,
+    rgba(var(--color-teal-rgb), 0) 70%
   );
-  top: -150px;
-  left: -100px;
-  animation: floatOrb 18s ease-in-out infinite alternate;
+  bottom: 20px;
+  right: -120px;
+  animation: floatOrb 24s ease-in-out infinite alternate-reverse;
 }
 
-.orb-2 {
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, rgba(59, 130, 246, 0) 70%);
-  bottom: 50px;
-  right: -100px;
-  animation: floatOrb 22s ease-in-out infinite alternate-reverse;
-}
-
-.bg-grid-overlay {
+/* Subtle Carved Geometric Diamond Lattice */
+.bg-pattern-overlay {
   position: fixed;
   inset: 0;
-  background-image: radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 4L52 28L28 52L4 28Z' fill='none' stroke='%23a67c52' stroke-width='0.6' stroke-opacity='0.14'/%3E%3Cpath d='M28 22L34 28L28 34L22 28Z' fill='none' stroke='%233a8b7d' stroke-width='0.6' stroke-opacity='0.14'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.7;
+  opacity: 0.55;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, black 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, black 20%, transparent 100%);
 }
 
 @keyframes floatOrb {
@@ -163,10 +206,10 @@ useHead({
     transform: translate(0, 0) scale(1);
   }
   50% {
-    transform: translate(60px, 40px) scale(1.1);
+    transform: translate(55px, 35px) scale(1.08);
   }
   100% {
-    transform: translate(-30px, 70px) scale(0.95);
+    transform: translate(-30px, 65px) scale(0.96);
   }
 }
 
@@ -175,15 +218,15 @@ useHead({
   position: sticky;
   top: 0;
   z-index: 100;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   background: var(--glass-bg);
   border-bottom: 1px solid var(--glass-border);
   transition: all 0.3s ease;
 }
 
 .navbar-container {
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0.85rem 1.5rem;
   display: flex;
@@ -193,31 +236,45 @@ useHead({
 }
 
 .logo {
-  display: flex;
-  align-items: baseline;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   text-decoration: none;
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 700;
   color: var(--text);
   letter-spacing: -0.03em;
-  transition: opacity 0.2s ease;
+  transition: transform 0.25s ease;
 }
 
 .logo:hover {
-  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.logo-emblem {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logo:hover .logo-emblem {
+  transform: rotate(45deg);
+}
+
+.logo-wordmark {
+  display: inline-flex;
+  align-items: baseline;
 }
 
 .logo-text {
-  background: linear-gradient(135deg, var(--text) 30%, var(--text-soft) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text);
 }
 
 .logo-dot {
   color: var(--color-primary);
-  -webkit-text-fill-color: var(--color-primary);
-  font-size: 1.75rem;
+  font-size: 1.7rem;
   line-height: 0;
 }
 
@@ -225,7 +282,7 @@ useHead({
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  background: rgba(var(--color-primary-rgb), 0.04);
+  background: rgba(var(--color-primary-rgb), 0.05);
   padding: 0.25rem;
   border-radius: 9999px;
   border: 1px solid var(--border-subtle);
@@ -235,7 +292,7 @@ useHead({
   color: var(--text-soft);
   font-size: var(--text-sm);
   font-weight: 500;
-  padding: 0.4rem 1.1rem;
+  padding: 0.4rem 1.15rem;
   border-radius: 9999px;
   transition: all 0.2s ease;
   text-decoration: none;
@@ -249,13 +306,13 @@ useHead({
   background: var(--bg-surface);
   color: var(--color-primary) !important;
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
 }
 
 .icon-link {
@@ -282,21 +339,21 @@ useHead({
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.4rem 1rem;
+  padding: 0.45rem 1rem;
   font-size: var(--text-xs);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   border-radius: 9999px;
-  background: rgba(var(--color-primary-rgb), 0.1);
+  background: rgba(var(--color-primary-rgb), 0.12);
   color: var(--color-primary);
-  border: 1px solid rgba(var(--color-primary-rgb), 0.3);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.32);
   transition: all 0.2s ease;
 }
 
 .btn-contact:hover {
   background: var(--color-primary);
-  color: #ffffff;
+  color: #fffdf9;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(var(--color-primary-rgb), 0.35);
 }
@@ -304,9 +361,9 @@ useHead({
 /* Main Content */
 .main-content {
   flex-grow: 1;
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 3rem 1.5rem;
+  padding: 2.5rem 1.5rem 3.5rem;
   width: 100%;
   position: relative;
   z-index: 10;
@@ -315,7 +372,7 @@ useHead({
 /* Footer */
 .footer {
   margin-top: auto;
-  padding: 2.5rem 0;
+  padding: 2.25rem 0;
   border-top: 1px solid var(--border);
   background: var(--glass-bg);
   backdrop-filter: blur(12px);
@@ -323,8 +380,23 @@ useHead({
   z-index: 10;
 }
 
+.footer-accent-bar {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--color-primary-rgb), 0.5) 35%,
+    rgba(var(--color-teal-rgb), 0.55) 65%,
+    transparent 100%
+  );
+}
+
 .footer-container {
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0 1.5rem;
   display: flex;
@@ -354,13 +426,15 @@ useHead({
 }
 
 .footer-separator {
-  color: var(--text-muted);
+  color: var(--color-primary);
+  font-size: 0.55rem;
+  opacity: 0.8;
 }
 
 .status-indicator {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   font-size: var(--text-xs);
   color: var(--text-soft);
 }
@@ -385,15 +459,16 @@ useHead({
   transform: translateY(-1px);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .navbar-container {
     padding: 0.75rem 1rem;
   }
-  .btn-contact {
+  .btn-contact,
+  .icon-link {
     display: none;
   }
   .main-content {
-    padding: 2rem 1rem;
+    padding: 1.75rem 1rem 3rem;
   }
   .footer-container {
     flex-direction: column;
